@@ -1,0 +1,72 @@
+name: nimbra
+base: core26
+version: '0.1.58'
+title: Nimbra
+icon: snap/gui/nimbra.png
+summary: A keyboard-first desktop email client
+description: |
+  Nimbra is a native email client for Gmail, Outlook and IMAP accounts.
+  It keeps a local copy of your mail for fast search and offline reading.
+
+  Connect access to your desktop keyring before adding an account:
+
+      sudo snap connect nimbra:password-manager-service
+
+  This snap uses the official Linux builds for provider sign-in. You can
+  turn off anonymous usage counts in Settings > Privacy.
+license: MIT AND OFL-1.1
+grade: stable
+confinement: strict
+website: https://nimbra.me
+source-code:
+  - https://github.com/nimbra-mail/desktop
+  - https://github.com/sidalit/nimbra-snap
+issues:
+  - https://github.com/nimbra-mail/desktop/issues
+  - https://github.com/sidalit/nimbra-snap/issues
+contact: https://github.com/sidalit/nimbra-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  nimbra:
+    command: usr/bin/nimbra
+    common-id: com.riangle.nimbra
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - network-bind
+      - password-manager-service
+
+parts:
+  nimbra:
+    plugin: dump
+    source:
+      - to amd64: https://github.com/nimbra-mail/desktop/releases/download/v$SNAPCRAFT_PROJECT_VERSION/nimbra_${SNAPCRAFT_PROJECT_VERSION}_amd64.deb
+      - to arm64: https://github.com/nimbra-mail/desktop/releases/download/v$SNAPCRAFT_PROJECT_VERSION/nimbra_${SNAPCRAFT_PROJECT_VERSION}_arm64.deb
+    source-type: deb
+    stage-packages:
+      - libxkbcommon-x11-0
+    prime:
+      - -etc/apt
+      - -usr/share/applications
+      - -usr/share/icons
+      - -usr/share/keyrings
+      - -usr/share/metainfo
+
+  geist-license:
+    plugin: dump
+    source: https://raw.githubusercontent.com/nimbra-mail/desktop/v$SNAPCRAFT_PROJECT_VERSION/assets/fonts/OFL-Geist.txt
+    source-type: file
+    organize:
+      OFL-Geist.txt: usr/share/doc/nimbra/OFL-Geist.txt
+
+  instrument-serif-license:
+    plugin: dump
+    source: https://raw.githubusercontent.com/nimbra-mail/desktop/v$SNAPCRAFT_PROJECT_VERSION/assets/fonts/OFL-InstrumentSerif.txt
+    source-type: file
+    organize:
+      OFL-InstrumentSerif.txt: usr/share/doc/nimbra/OFL-InstrumentSerif.txt
