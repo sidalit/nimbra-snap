@@ -49,4 +49,4 @@ snapcraft pack
 
 ## License
 
-[MIT](LICENSE)
+Snap packaging: [MIT](https://github.com/sidalit/nimbra-snap/blob/main/LICENSE).
