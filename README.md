@@ -12,7 +12,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architectures: amd64 and arm64](https://img.shields.io/badge/Architectures-amd64%20%7C%20arm64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [Nimbra](https://nimbra.me), a native email client for Gmail, Outlook and IMAP.
 
@@ -30,6 +30,14 @@ sudo snap connect nimbra:password-manager-service
 ```
 
 Open Nimbra from your application menu and add your account. Nimbra stores sign-ins in your desktop keyring. You can turn off anonymous usage counts in **Settings → Privacy**.
+
+## Configure
+
+There are no `snap set` options.
+
+## Limitations
+
+- Accounts need the desktop keyring through `password-manager-service`, which is not connected automatically.
 
 ## Build
 
