@@ -5,15 +5,22 @@ title: Nimbra
 icon: snap/gui/nimbra.png
 summary: A keyboard-first desktop email client
 description: |
-  Nimbra is a native email client for Gmail, Outlook and IMAP accounts.
-  It keeps a local copy of your mail for fast search and offline reading.
+  Nimbra is a keyboard-first email client for Gmail, Outlook and IMAP
+  accounts. It keeps a local copy of your mail for fast search and offline
+  reading.
 
-  Connect access to your desktop keyring before adding an account:
+  **Getting started**
 
-      sudo snap connect nimbra:password-manager-service
+  Connect your desktop keyring as shown below, then open Nimbra from your
+  application menu and add an account. You can turn off anonymous usage
+  counts in Settings > Privacy.
 
-  This snap uses the official Linux builds for provider sign-in. You can
-  turn off anonymous usage counts in Settings > Privacy.
+  **Access**
+
+  Nimbra keeps your sign-ins in the desktop keyring. Before adding an
+  account, run:
+
+     sudo snap connect nimbra:password-manager-service
 license: MIT AND OFL-1.1
 grade: stable
 confinement: strict
