@@ -1,6 +1,6 @@
 name: nimbra
 base: core26
-version: '0.1.58'
+version: '0.1.87'
 title: Nimbra
 icon: snap/gui/nimbra.png
 summary: A keyboard-first desktop email client
